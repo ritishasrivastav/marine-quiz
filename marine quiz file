@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Marine Life Image Quiz</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #e0f7ff; padding: 20px; }
+    .question-box {
+        background: white;
+        padding: 20px;
+        margin-bottom: 25px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+    img {
+        width: 100%;
+        max-width: 350px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+    button {
+        padding: 12px 25px;
+        border: none;
+        background: #0077b6;
+        color: white;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<h2>🐠 AI Marine Life Quiz (With Images)</h2>
+<div id="quiz"></div>
+<button onclick="generateQuiz()">Generate New Quiz</button>
+
+<script>
+const marineAnimals = [
+    {
+        name: "Clownfish",
+        img: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29",
+        options: ["Clownfish", "Starfish", "Lionfish", "Salmon"],
+        answer: "Clownfish"
+    },
+    {
+        name: "Blue Whale",
+        img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+        options: ["Shark", "Dolphin", "Blue Whale", "Orca"],
+        answer: "Blue Whale"
+    },
+    {
+        name: "Sea Turtle",
+        img: "https://images.unsplash.com/photo-1509988892867-8bf3ee9e2cc1",
+        options: ["Sea Turtle", "Crab", "Stingray", "Sea Snake"],
+        answer: "Sea Turtle"
+    },
+    {
+        name: "Octopus",
+        img: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29",
+        options: ["Jellyfish", "Octopus", "Squid", "Cuttlefish"],
+        answer: "Octopus"
+    },
+    {
+        name: "Dolphin",
+        img: "https://images.unsplash.com/photo-1505765050516-f72dcac9c60f",
+        options: ["Shark", "Blue Whale", "Seal", "Dolphin"],
+        answer: "Dolphin"
+    }
+];
+
+function generateQuiz() {
+    const quizDiv = document.getElementById("quiz");
+    quizDiv.innerHTML = "";
+
+    marineAnimals.sort(() => Math.random() - 0.5);
+
+    marineAnimals.slice(0, 5).forEach((animal, idx) => {
+        let box = document.createElement("div");
+        box.className = "question-box";
+
+        box.innerHTML = `
+            <h3>Q${idx + 1}: Identify this marine animal</h3>
+            <img src="${animal.img}">
+            ${animal.options
+                .map(o => `<input type="radio" name="q${idx}"> ${o}<br>`)
+                .join("")}
+            <p><strong>Correct Answer:</strong> ${animal.answer}</p>
+        `;
+
+        quizDiv.appendChild(box);
+    });
+}
+
+generateQuiz();
+</script>
+
+</body>
+</html>
